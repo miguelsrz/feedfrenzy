@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Feed Frenzy | Focus Feed</title>
+  <meta name="description" content="Feed Frenzy: a short game about fake news, notifications and attention. A Focus Feed magazine activity.">
+  <meta name="theme-color" content="#1d2d44">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Start screen -->
+    <section id="screen-start" class="screen active" aria-labelledby="start-title">
+      <header class="brand">
+        <span class="brand-mark">FOCUS FEED</span>
+        <span class="brand-tag">Group activity</span>
+      </header>
+
+      <h1 id="start-title">Feed Frenzy</h1>
+      <p class="lead">You have 3 minutes and a social media feed full of posts. Some are real. Some are fake. Can you tell the difference without losing your focus?</p>
+
+      <ol class="rules">
+        <li>Type a nickname and press Start.</li>
+        <li>For each post, choose <strong>Real</strong> or <strong>Fake</strong>.</li>
+        <li>Then decide: <strong>Share</strong> it or <strong>Skip</strong> it.</li>
+        <li>Watch out: fake notifications will try to distract you. Do not tap them.</li>
+        <li>When time runs out, your score goes to the class leaderboard.</li>
+      </ol>
+
+      <div class="scoring">
+        <h2>Scoring</h2>
+        <ul>
+          <li><span class="pts plus">+100</span> Correct answer</li>
+          <li><span class="pts plus">+50</span> You checked the source first</li>
+          <li><span class="pts plus">+25</span> Speed bonus (under 10 seconds)</li>
+          <li><span class="pts plus">x2</span> Streak of 5 correct answers</li>
+          <li><span class="pts minus">-150</span> Sharing a fake post</li>
+          <li><span class="pts minus">-50</span> Tapping a trap notification</li>
+        </ul>
+      </div>
+
+      <form id="start-form" class="start-form" autocomplete="off">
+        <label for="nickname">Your nickname</label>
+        <input id="nickname" name="nickname" type="text" maxlength="20" placeholder="For example: FocusMaster" required>
+        <button type="submit" class="btn btn-primary btn-block">Start</button>
+      </form>
+    </section>
+
+    <!-- Game screen -->
+    <section id="screen-game" class="screen" aria-live="polite">
+      <div class="hud">
+        <div class="hud-item">
+          <span class="hud-label">Time</span>
+          <span id="hud-time" class="hud-value">3:00</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Score</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Streak</span>
+          <span id="hud-streak" class="hud-value">0</span>
+        </div>
+      </div>
+      <div class="timebar"><div id="timebar-fill" class="timebar-fill"></div></div>
+
+      <div id="notification-layer" class="notification-layer"></div>
+
+      <article id="post" class="post">
+        <header class="post-head">
+          <div id="post-avatar" class="avatar"></div>
+          <div class="post-meta">
+            <span id="post-name" class="post-name"></span>
+            <span id="post-handle" class="post-handle"></span>
+          </div>
+        </header>
+        <p id="post-text" class="post-text"></p>
+        <div class="post-stats">
+          <span id="post-likes"></span>
+          <span id="post-shares"></span>
+        </div>
+
+        <button id="btn-source" type="button" class="btn btn-link">Check the source</button>
+        <dl id="source-box" class="source-box" hidden>
+          <div><dt>Posted by</dt><dd id="src-account"></dd></div>
+          <div><dt>Link</dt><dd id="src-link"></dd></div>
+          <div><dt>Date</dt><dd id="src-date"></dd></div>
+          <div><dt>Other reliable media</dt><dd id="src-coverage"></dd></div>
+        </dl>
+      </article>
+
+      <div id="step-judge" class="actions">
+        <p class="question">Is this post real or fake?</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-real" data-judge="real">Real</button>
+          <button type="button" class="btn btn-fake" data-judge="fake">Fake</button>
+        </div>
+      </div>
+
+      <div id="step-share" class="actions" hidden>
+        <p class="question">What do you do with it?</p>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" data-share="share">Share</button>
+          <button type="button" class="btn btn-outline" data-share="skip">Skip</button>
+        </div>
+      </div>
+
+      <div id="step-feedback" class="feedback" hidden>
+        <p id="fb-title" class="fb-title"></p>
+        <p id="fb-text" class="fb-text"></p>
+        <p id="fb-points" class="fb-points"></p>
+        <button id="btn-next" type="button" class="btn btn-primary btn-block">Next post</button>
+      </div>
+    </section>
+
+    <!-- End screen -->
+    <section id="screen-end" class="screen" aria-labelledby="end-title">
+      <header class="brand">
+        <span class="brand-mark">FOCUS FEED</span>
+        <span class="brand-tag">Results</span>
+      </header>
+      <h1 id="end-title">Time is up</h1>
+      <p id="end-name" class="lead"></p>
+
+      <div class="final-score">
+        <span class="final-label">Final score</span>
+        <span id="end-score" class="final-value">0</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat"><span id="st-correct" class="stat-value">0</span><span class="stat-label">Correct answers</span></div>
+        <div class="stat"><span id="st-accuracy" class="stat-value">0%</span><span class="stat-label">Accuracy</span></div>
+        <div class="stat"><span id="st-fakes" class="stat-value">0</span><span class="stat-label">Fake posts shared</span></div>
+        <div class="stat"><span id="st-traps" class="stat-value">0</span><span class="stat-label">Traps tapped</span></div>
+      </div>
+
+      <p id="submit-status" class="submit-status"></p>
+
+      <div class="after">
+        <h2>After the game</h2>
+        <ul>
+          <li>Which fake post almost fooled you? Why?</li>
+          <li>Which notification was the hardest to ignore?</li>
+          <li>Did you play fast or carefully? What happened to your score?</li>
+          <li>Who is at the top of the leaderboard, and what was their strategy?</li>
+        </ul>
+      </div>
+
+      <button id="btn-again" type="button" class="btn btn-outline btn-block">Play again</button>
+      <p class="footnote">Everyone plays alone. Everyone learns together.</p>
+    </section>
+
+  </div>
+
+  <footer class="credits">
+    Feed Frenzy, a Focus Feed activity. Intensive English I, Universidad Nacional de Colombia, 2026.
+  </footer>
+
+  <script src="game.js"></script>
+</body>
+</html>
